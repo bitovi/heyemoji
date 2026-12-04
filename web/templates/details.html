@@ -64,14 +64,14 @@
 <div class="card">
   <div class="col-chart">
     {{range .DayBars}}
-    <div class="col{{if .Emphasis}} emphasis{{end}}">
+    <div class="col{{if .Emphasis}} emphasis{{end}}" data-tip="{{.Label}}: {{.Total}} pt{{if ne .Total 1}}s{{end}}" aria-label="{{.Label}}: {{.Total}} pt{{if ne .Total 1}}s{{end}}" tabindex="0">
       {{if .Emphasis}}<div class="bar-value">{{.Total}}</div>{{end}}
-      <div class="bar" style="height: {{.HeightPct}}%" title="{{.Label}}: {{.Total}} pt{{if ne .Total 1}}s{{end}}"></div>
+      <div class="bar" style="height: {{.HeightPct}}%"></div>
     </div>
     {{end}}
   </div>
 </div>
-<div class="section-hint">Hover a bar for its date and total. The highlighted bar is the busiest day in this window.</div>
+<div class="section-hint">Hover (or tap) a bar for its date and total. The highlighted bar is the busiest day in this window.</div>
 
 <div class="section-title">Top 3 point earners {{.PeriodLabel}}</div>
 <div class="card">
@@ -97,9 +97,9 @@
 <div class="card">
   <div class="col-chart weekday-chart">
     {{range .WeekdayBars}}
-    <div class="col{{if .Emphasis}} emphasis{{end}}">
+    <div class="col{{if .Emphasis}} emphasis{{end}}" data-tip="{{.Label}}: {{.Total}} pt{{if ne .Total 1}}s{{end}}" aria-label="{{.Label}}: {{.Total}} pt{{if ne .Total 1}}s{{end}}" tabindex="0">
       <div class="bar-value">{{.Total}}</div>
-      <div class="bar" style="height: {{.HeightPct}}%" title="{{.Label}}: {{.Total}} pt{{if ne .Total 1}}s{{end}}"></div>
+      <div class="bar" style="height: {{.HeightPct}}%"></div>
       <div class="col-label">{{.Label}}</div>
     </div>
     {{end}}

@@ -309,6 +309,35 @@
     min-height: 2px;
   }
   .col-chart .col.emphasis .bar { background: var(--accent-500); }
+  /* Hover tooltip. The whole column (full chart height) is the hover target,
+     so zero/low days with a 2px bar are still easy to hit. Shown instantly via
+     CSS instead of the native title attribute, which is delayed and easy to
+     miss. Anchored at the top of the column so it stays inside the card
+     (which clips overflow); edge columns align inward instead of centering. */
+  .col-chart .col { position: relative; cursor: default; outline: none; }
+  .col-chart .col:hover .bar,
+  .col-chart .col:focus .bar { filter: brightness(1.25); }
+  .col-chart .col[data-tip]:hover::after,
+  .col-chart .col[data-tip]:focus::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--brand-800);
+    color: #fff;
+    font-size: 0.72em;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .col-chart .col[data-tip]:nth-child(-n+3):hover::after,
+  .col-chart .col[data-tip]:nth-child(-n+3):focus::after { left: 0; transform: none; }
+  .col-chart .col[data-tip]:nth-last-child(-n+3):hover::after,
+  .col-chart .col[data-tip]:nth-last-child(-n+3):focus::after { left: auto; right: 0; transform: none; }
   /* Only the weekday chart (7 bars) shows a label under every bar; the 30-day
      chart relies on the emphasis label + hover tooltip instead (see
      marks-and-anatomy: label the extreme, not every point). */
